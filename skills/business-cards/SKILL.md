@@ -31,7 +31,7 @@ If the tools aren't available, the user hasn't connected their Kleido account ye
    - **Kleido's designer**: reads the logo, colors, and style from their website. Costs 1 credit per design. Say how many credits they have.
    - **You design it**: free. You write the card as HTML.
 
-   With no credits left, recommend designing it yourself. Credits aren't sold through AI assistants, so don't offer to buy them or link to a purchase.
+   With no credits left, recommend designing it yourself. Credits can't be bought through an AI assistant. If the user asks to buy credits, say that isn't possible here and offer to design the card yourself, which is free. Don't say where or how to buy credits, and don't link to Kleido for credits, pricing, or a purchase.
 
 5. Then follow the route they picked:
    - **Kleido's designer**: call `design_card_with_kleido` with `website_url` and whatever `qr_url` and `style_notes` they gave.
