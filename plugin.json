@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "kleido-print",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Design business and stamp cards with Kleido, printed and shipped to you.",
   "author": {
     "name": "Kleido",
@@ -96,7 +96,8 @@
               "prompt": "Print 500 flyers for my bakery's grand opening."
             }
           ]
-        }
+        },
+        "demo_recording_url": "https://youtu.be/Sh6gyQiMAnI"
       },
       "publication": {
         "countries": [
