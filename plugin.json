@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "kleido-print",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "description": "Design business, stamp, and rack cards with Kleido, printed and shipped to you.",
   "author": {
     "name": "Kleido",
@@ -55,15 +55,9 @@
           "positive": [
             {
               "description": "Check print options",
-              "prompt": "What quantities and finishes can I get for printed business cards? Don't start a design or order.",
+              "prompt": "What quantities and finishes can I get for printed business cards, and what do rack cards cost? Don't start a design or order.",
               "tools_triggered": "get_print_specs",
-              "expected_behavior": "Show the supported quantities and finishes without starting a design or order."
-            },
-            {
-              "description": "Check rack card options",
-              "prompt": "What sizes and prices do rack cards come in? Don't start a design or order.",
-              "tools_triggered": "get_print_specs",
-              "expected_behavior": "Show the rack card sizes (4x9 and 4x11 inches), finishes, quantities, and prices without starting a design or order."
+              "expected_behavior": "Show the supported quantities and finishes, and the rack card sizes (4x9 and 4x11 inches) and prices, without starting a design or order."
             },
             {
               "description": "List saved cards",
