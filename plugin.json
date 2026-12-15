@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "kleido-print",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "description": "Design business, stamp, and rack cards with Kleido, printed and shipped to you.",
   "author": {
     "name": "Kleido",
@@ -26,7 +26,7 @@
         "displayName": "Kleido Print",
         "shortDescription": "Design and print cards",
         "longDescription": "Connect your Kleido account to design business cards, loyalty stamp cards, and rack cards, edit the cards you have saved, and order printed cards that are shipped to you. Kleido's designer can build a card from your website's logo and colors, or the assistant can design it for you. For a stamp card, plan the reward and the stamp grid together; for a rack card, the headline, offer, and highlights that sell your business from a brochure rack. Review a proof before you order, then pay on Kleido's external checkout page. You can also check the status and tracking of your orders.",
-        "developerName": "Kleido",
+        "developerName": "Raymond Ma",
         "category": "Business & Operations",
         "capabilities": [
           "Design business cards",
