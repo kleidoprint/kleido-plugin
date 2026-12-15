@@ -7,6 +7,7 @@ Read this when you design the card yourself. The `artworkSpec` that `get_print_s
 - Send two HTML fragments, `front_html` and `back_html`. Each is one root element at exactly the card's pixel size, 160 px per inch:
   - 2x3.5 in (the default): 560x320 landscape, 320x560 portrait
   - 2.125x3.5 in: 560x340 landscape, 340x560 portrait
+  - Rack cards are 640x1440 (4x9 in) or 640x1760 (4x11 in), portrait only, with a wider margin and their own layout: see [rack-cards.md](rack-cards.md).
 - Both faces use the same size and orientation.
 - Put the background color on the root element. The printer extends it into a 1/16 in bleed.
 - Keep text, logos, and QR codes at least 18 px from every edge. Backgrounds and large color panels can run to the edge; thin borders and rules near the edge can't, because trim shifts slightly. With rounded corners, keep the corners empty.

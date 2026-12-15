@@ -1,14 +1,15 @@
 ---
 name: business-cards
-description: Design, edit, and order printed business cards and loyalty stamp cards (punch cards, reward cards) with Kleido. Use when the user wants business cards or stamp cards made or reprinted, wants to change a card they already have on Kleido, pastes a kleidoprint.com/c/ link, or asks about a Kleido print order.
+description: Design, edit, and order printed business cards, loyalty stamp cards (punch cards, reward cards), and rack cards (tall promo cards for brochure racks) with Kleido. Use when the user wants business cards, stamp cards, or rack cards made or reprinted, wants to change a card they already have on Kleido, pastes a kleidoprint.com/c/ link, or asks about a Kleido print order.
 ---
 
-# Kleido business cards and stamp cards
+# Kleido business cards, stamp cards, and rack cards
 
-Kleido designs, prints, and ships two kinds of wallet-size card:
+Kleido designs, prints, and ships three kinds of card:
 
-- **Business cards**: a person's name, title, and contact details.
-- **Stamp cards**: loyalty cards that customers keep and staff stamp at each visit, such as "Buy 9 coffees, get the 10th free".
+- **Business cards**: a person's name, title, and contact details. Wallet size.
+- **Stamp cards**: loyalty cards that customers keep and staff stamp at each visit, such as "Buy 9 coffees, get the 10th free". Wallet size.
+- **Rack cards**: tall 4x9 or 4x11 in promo cards that stand in brochure racks in hotel lobbies, visitor centers, shops, and waiting rooms, with a headline, an offer, highlights, and a call to action.
 
 The Kleido connector gives you these tools: `get_print_specs`, `design_card_with_kleido`, `get_kleido_design`, `list_cards`, `get_card_for_editing`, `edit_card`, `revert_card`, `create_print_order`, `list_orders`, and `get_order`.
 
@@ -22,10 +23,11 @@ If the tools aren't available, the user hasn't connected their Kleido account ye
 
 ## Design a new card
 
-1. Settle which kind of card it is. "Loyalty card", "punch card", "reward card", and "stamp card" all mean a stamp card.
+1. Settle which kind of card it is. "Loyalty card", "punch card", "reward card", and "stamp card" all mean a stamp card. "Rack card", "rack brochure", and a promo card for a lobby, front desk, or visitor center rack mean a rack card.
 2. Collect what goes on it. Print only what the user gave you, and never invent contact details or offers.
    - **Business card**: the business website, then the person's name, title, email, phone, website, and location, plus an optional QR code link and any style direction.
    - **Stamp card**: the business website, the reward, how many stamps earn it, and what earns one stamp. Optional: a head start, one line of terms, a QR code link (a menu, booking page, or social profile), and style direction. [Plan a stamp card](#plan-a-stamp-card) helps the user choose.
+   - **Rack card**: the business website and the size (4x9 or 4x11 in). Optional: a headline, the main offer, up to five highlights or services, a call to action, a QR code link (it defaults to the website), and style direction. Anything the user leaves out is written from the website.
 3. Call `get_print_specs`. It returns the artwork format, finishes, prices, and the user's Kleido designer credits.
 4. Unless the user already chose, offer the two routes in one short message:
    - **Kleido's designer**: reads the logo, colors, and style from their website. Costs 1 credit per design. Say how many credits they have.
@@ -37,10 +39,11 @@ If the tools aren't available, the user hasn't connected their Kleido account ye
    - **Kleido's designer**: call `design_card_with_kleido` with `website_url` and whatever `qr_url` and `style_notes` they gave.
      - For a business card, add the `details` they gave.
      - For a stamp card, set `card_type: "stamp_card"` and pass `stamp_card` with `reward`, `stamps`, `head_start`, `earn_rule`, and any `terms` and `business_type`. Don't send `details`: the designer takes the business's name and contact details from the website.
+     - For a rack card, set `card_type: "rack_card"`, `size` to `4x9` or `4x11`, and pass `rack_card` with whichever of `headline`, `offer`, `highlights`, and `call_to_action` the user gave. Don't send `details` or `orientation`: rack cards are always portrait.
 
      Ask for one design (`designs: 1`) unless they want more, because each costs a credit. Share `watchUrl`, then call `get_kleido_design` about every 20 seconds until the status is `succeeded` or `failed`. Show each `previewUrl` with its letter (A to D) and ask which to print. They can fix text on the card page before ordering. A failed design is refunded; offer to retry or to design it yourself.
 
-   - **You design it**: read [references/html-artwork.md](references/html-artwork.md), plus [references/stamp-cards.md](references/stamp-cards.md) for a stamp card, and the `artworkSpec` from `get_print_specs`. Where they differ, the spec wins. Show the user a proof of both faces before you order (see the reference for how) and revise until they approve it.
+   - **You design it**: read [references/html-artwork.md](references/html-artwork.md), plus [references/stamp-cards.md](references/stamp-cards.md) for a stamp card or [references/rack-cards.md](references/rack-cards.md) for a rack card, and the `artworkSpec` from `get_print_specs`. Where they differ, the spec wins. Show the user a proof of both faces before you order (see the reference for how) and revise until they approve it.
 
 ## Plan a stamp card
 
@@ -57,7 +60,7 @@ Help the user pick numbers that work, then repeat the plan back before designing
 1. Get the card link from the user, or find it with `list_cards`.
 2. Call `get_card_for_editing` and share `previewUrl`. The page updates live as you save.
 3. Call `edit_card` with the latest `revision`. Prefer small find-and-replace `edits` on the HTML you read. Change printed text with `field_values` and the QR link with `qr_url`. Send a whole `front_html` or `back_html` only for a redesign. Follow the `rules` that `get_card_for_editing` returns.
-4. Look at the two images `edit_card` returns. Fix text that overflows, weak contrast, and anything within 18 px of an edge before you tell the user it's done.
+4. Look at the two images `edit_card` returns. Fix text that overflows, weak contrast, and anything within 18 px of an edge (20 px on a rack card) before you tell the user it's done. On a rack card, keep the logo and headline in the top 480 px of the front.
 5. If `edit_card` says the card changed since you read it, call `get_card_for_editing` again and reapply the change.
 6. `revert_card` undoes every design change (HTML edits) and restores the original design. Ask the user before calling it. It doesn't undo `field_values` or `qr_url`: to undo those, call `edit_card` with the earlier values, so note them before you change them.
 
@@ -69,12 +72,12 @@ Editing is free. The user orders prints of a saved card from its card page.
 
 1. Confirm everything in one message and wait for a clear yes:
    - the design (the Kleido design and letter, or your HTML proof)
-   - size and orientation
+   - size and orientation (rack cards: 4x9 or 4x11, always portrait)
    - finish: matte or gloss. For stamp cards, suggest matte, which takes stamp ink and pen without smudging.
    - corners: squared or rounded
-   - quantity: 100, 250, or 500, with the price from `get_print_specs`
+   - quantity: 100, 250, or 500, with the price from `get_print_specs` (rack cards have their own prices, in `rackCardCatalog`)
    - the shipping address
-2. Call `create_print_order`, with `design_id` and `variant` for a Kleido design or `front_html` and `back_html` for yours. Don't call it before the user confirms.
+2. Call `create_print_order`, with `design_id` and `variant` for a Kleido design or `front_html` and `back_html` for yours (plus `size` of `4x9` or `4x11` for your own rack card). Don't call it before the user confirms.
 3. Give the user `checkoutUrl`. They pay on Stripe, the link expires in 24 hours, and printing starts after payment. You can't pay for them, and nothing is charged until they do.
 4. If the result says the order was already placed, tell them and use `get_order` for its status.
 
