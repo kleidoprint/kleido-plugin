@@ -60,13 +60,13 @@ A 10-stamp card with a head start of 2, landscape 560x320:
   </style>
   <div style="font-size:22px;font-weight:700;">Buy 9 coffees, get the 10th free</div>
   <div class="grid">
-    <div class="s done">&#10003;</div><div class="s done">&#10003;</div>
+    <div class="s done">✓</div><div class="s done">✓</div>
     <div class="s">1</div><div class="s">2</div><div class="s">3</div><div class="s">4</div>
     <div class="s">5</div><div class="s">6</div><div class="s">7</div><div class="s">8</div>
     <div class="s">9</div><div class="s free">FREE</div>
   </div>
   <div style="position:absolute;left:32px;bottom:24px;font-size:14px;">
-    1 stamp = any coffee &middot; First 2 stamps on us
+    1 stamp = any coffee · First 2 stamps on us
   </div>
 </div>
 ```
