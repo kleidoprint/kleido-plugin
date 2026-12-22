@@ -8,11 +8,12 @@ Read this when you design the card yourself. The `artworkSpec` that `get_print_s
   - 2x3.5 in (the default): 560x320 landscape, 320x560 portrait
   - 2.125x3.5 in: 560x340 landscape, 340x560 portrait
   - Rack cards are 640x1440 (4x9 in) or 640x1760 (4x11 in), portrait only, with a wider margin and their own layout: see [rack-cards.md](rack-cards.md).
+  - Keychains are drawn at 240 px per inch, with a punched hole to keep clear: see [keychains.md](keychains.md).
 - Both faces use the same size and orientation.
 - Put the background color on the root element. The printer extends it into a 1/16 in bleed.
 - Keep text, logos, and QR codes at least 18 px from every edge. Backgrounds and large color panels can run to the edge; thin borders and rules near the edge can't, because trim shifts slightly. With rounded corners, keep the corners empty.
 - Use inline styles or one `<style>` block. JavaScript is disabled, and the network is blocked: no `<script>`, `<link>`, `@import`, web fonts, or images from a URL. Use inline SVG, or `data:` URIs for small raster images.
-- Installed fonts: Inter (also used for `system-ui` and `ui-sans-serif`), Gelasio (for Georgia and `ui-serif`), Liberation Sans (for Helvetica and Arial), and Liberation Serif (for `serif` and Times). Any other font falls back to one of these.
+- Installed fonts: Inter (also used for `system-ui` and `ui-sans-serif`), Gelasio (for Georgia and `ui-serif`), DM Mono (for `monospace` and `ui-monospace`), Liberation Sans (for Helvetica and Arial), and Liberation Serif (for `serif` and Times). Any other font falls back to one of these.
 - Both faces together must be under 900 KB.
 
 ## Sizes that print well
@@ -29,7 +30,7 @@ Use dark text on a light background or the reverse. Mid-gray text on white, or w
 ## Getting the brand right
 
 - If the user has a website, read the business name, logo, and main colors from it. Use the real logo as inline SVG or a small `data:` image. Don't redraw a logo by hand; if you can't get it, set the business name in type and tell the user.
-- Use one or two brand colors plus a neutral. Pick the font closest to the site's from the four installed ones.
+- Use one or two brand colors plus a neutral. Pick the font closest to the site's from the installed ones.
 - A common layout puts the brand on the front (logo, business name, maybe a short tagline) and the person on the back (name, title, contact lines, QR code). Ask the user if they'd like something else.
 
 ## QR codes
