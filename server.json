@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.kleidoprint/kleido",
   "title": "Kleido Print",
-  "description": "Design business, stamp, and rack cards, printed and shipped. You pay on a Stripe checkout link.",
-  "version": "1.0.10",
+  "description": "Design business, stamp, and rack cards and keychains, printed and shipped. You pay on Stripe.",
+  "version": "1.0.13",
   "websiteUrl": "https://www.kleidoprint.com/agents",
   "repository": {
     "url": "https://github.com/kleidoprint/kleido-plugin",
