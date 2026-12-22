@@ -1,13 +1,13 @@
 # Kleido Print
 
-Design business cards, loyalty stamp cards, and rack cards from Claude, ChatGPT, Codex, Cursor, and other AI agents, then get them printed and shipped to you. You approve the design and pay on a Stripe checkout page.
+Design business cards, loyalty stamp cards, rack cards, and keychains from Claude, ChatGPT, Codex, Cursor, and other AI agents, then get them printed and shipped to you. You approve the design and pay on a Stripe checkout page.
 
 This repository is the Kleido plugin. It contains the connection to Kleido's hosted MCP server and a skill that teaches the agent how to use it. The server itself runs at `https://www.kleidoprint.com/mcp` and isn't part of this repository.
 
 ## What's included
 
 - **Kleido connector** (`https://www.kleidoprint.com/mcp`): tools to read print options and prices, start a design with Kleido's designer, edit your saved cards, create a print order, and check order status. You sign in with your Kleido account over OAuth; there are no API keys.
-- **`business-cards` skill**: tells the agent how to use those tools in order, for business cards, loyalty stamp cards, and rack cards. It asks whether you want Kleido's designer (1 credit per design) or a free design the agent writes itself, helps you plan a stamp card's reward and stamp count or a rack card's headline and offer, shows you a proof, and confirms the quantity, finish, and address before it creates a checkout link.
+- **`business-cards` skill**: tells the agent how to use those tools in order, for business cards, loyalty stamp cards, rack cards, and keychains. It asks whether you want Kleido's designer (1 credit per design) or a free design the agent writes itself, helps you plan a stamp card's reward and stamp count, a rack card's headline and offer, or a keychain's size and numbering, shows you a proof, and confirms the quantity, finish, and address before it creates a checkout link.
 
 ## Install
 
@@ -37,6 +37,7 @@ If you already added the Kleido server by hand, remove that copy so the agent do
 
 - "Design business cards for my bakery, ryeandco.com."
 - "Make a 4x9 rack card for my kayak tours that hotels can put in their brochure racks."
+- "Make numbered key tags with barcodes for my gym's members."
 - "Change the title on my card to Head Baker." (paste your kleidoprint.com/c/ link)
 - "What's the status of my latest Kleido order?"
 

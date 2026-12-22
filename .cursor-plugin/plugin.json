@@ -1,7 +1,7 @@
 {
   "name": "kleido-print",
-  "version": "1.0.10",
-  "description": "Design business cards, loyalty stamp cards, and rack cards with your agent, then get them printed and shipped to you. Connects your Kleido account and teaches the agent to make print-ready card artwork.",
+  "version": "1.0.13",
+  "description": "Design business cards, loyalty stamp cards, rack cards, and keychains with your agent, then get them printed and shipped to you. Connects your Kleido account and teaches the agent to make print-ready artwork.",
   "author": {
     "name": "Kleido",
     "email": "hello@kleidoprint.com"
@@ -9,7 +9,7 @@
   "homepage": "https://www.kleidoprint.com/agents",
   "repository": "https://github.com/kleidoprint/kleido-plugin",
   "license": "MIT",
-  "keywords": ["business-cards", "stamp-cards", "loyalty-cards", "rack-cards", "printing", "design", "small-business"],
+  "keywords": ["business-cards", "stamp-cards", "loyalty-cards", "rack-cards", "keychains", "printing", "design", "small-business"],
   "logo": "assets/icon.png",
   "skills": "./skills/",
   "mcpServers": "./.mcp.json"

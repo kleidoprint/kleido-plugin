@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "kleido-print",
-  "version": "1.0.10",
-  "description": "Design business, stamp, and rack cards with Kleido, printed and shipped to you.",
+  "version": "1.0.13",
+  "description": "Design business, stamp, and rack cards and keychains with Kleido, printed and shipped to you.",
   "author": {
     "name": "Kleido",
     "email": "hello@kleidoprint.com",
@@ -16,6 +16,7 @@
     "stamp-cards",
     "loyalty-cards",
     "rack-cards",
+    "keychains",
     "printing",
     "design",
     "small-business"
@@ -24,14 +25,15 @@
     "com.openai": {
       "interface": {
         "displayName": "Kleido Print",
-        "shortDescription": "Design and print cards",
-        "longDescription": "Connect your Kleido account to design business cards, loyalty stamp cards, and rack cards, edit the cards you have saved, and order printed cards that are shipped to you. Kleido's designer can build a card from your website's logo and colors, or the assistant can design it for you. For a stamp card, plan the reward and the stamp grid together; for a rack card, the headline, offer, and highlights that sell your business from a brochure rack. Review a proof before you order, then pay on Kleido's external checkout page. You can also check the status and tracking of your orders.",
+        "shortDescription": "Design cards and keychains",
+        "longDescription": "Connect your Kleido account to design business cards, loyalty stamp cards, rack cards, and keychains, edit the designs you have saved, and order prints that are shipped to you. Kleido's designer can build a design from your website's logo and colors, or the assistant can make one for you. For a stamp card, plan the reward and the stamp grid together; for a rack card, the headline, offer, and highlights that sell your business from a brochure rack. Keychains are small laminated tags printed on both sides: a travel souvenir of a place, or a member, gym, or loyalty tag for a business, with an optional number and barcode on each one. Review a proof before you order, then pay on Kleido's external checkout page. You can also check the status and tracking of your orders.",
         "developerName": "Raymond Ma",
         "category": "Business & Operations",
         "capabilities": [
           "Design business cards",
           "Design loyalty stamp cards",
           "Design rack cards",
+          "Design keychains",
           "Edit saved cards",
           "Order prints",
           "Track orders"
@@ -50,7 +52,7 @@
       },
       "review": {
         "commerce": true,
-        "commerce_description": "Kleido sells printed business cards, loyalty stamp cards, and rack cards. The user confirms the artwork and order details, then pays on an external Stripe Checkout page. The plugin cannot pay for the user or sell digital credits. Reviewers: please stop at the Stripe Checkout page and do not complete payment; a paid order is printed and shipped for real.",
+        "commerce_description": "Kleido sells printed business cards, loyalty stamp cards, rack cards, and keychains. The user confirms the artwork and order details, then pays on an external Stripe Checkout page. The plugin cannot pay for the user or sell digital credits. Reviewers: please stop at the Stripe Checkout page and do not complete payment; a paid order is printed and shipped for real.",
         "test_cases": {
           "positive": [
             {
@@ -133,7 +135,7 @@
           "AE",
           "GB"
         ],
-        "release_notes": "Initial release: design business cards and loyalty stamp cards with Kleido's designer or the assistant, edit saved cards, order prints through an external checkout, and check order status."
+        "release_notes": "Initial release: design business cards, loyalty stamp cards, rack cards, and keychains with Kleido's designer or the assistant, edit saved cards, order prints through an external checkout, and check order status."
       }
     }
   }
