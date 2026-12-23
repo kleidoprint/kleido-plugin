@@ -3,7 +3,7 @@
   "name": "io.github.kleidoprint/kleido",
   "title": "Kleido Print",
   "description": "Design business, stamp, and rack cards and keychains, printed and shipped. You pay on Stripe.",
-  "version": "1.0.13",
+  "version": "1.0.14",
   "websiteUrl": "https://www.kleidoprint.com/agents",
   "repository": {
     "url": "https://github.com/kleidoprint/kleido-plugin",

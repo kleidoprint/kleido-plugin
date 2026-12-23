@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "kleido-print",
-  "version": "1.0.13",
+  "version": "1.0.14",
   "description": "Design business, stamp, and rack cards and keychains with Kleido, printed and shipped to you.",
   "author": {
     "name": "Kleido",
