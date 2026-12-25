@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "kleido-print",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Print and mail with Kleido: cards, keychains, postcards, flyers, booklets, books, stickers, and custom jobs.",
   "author": {
     "name": "Kleido",
@@ -144,7 +144,7 @@
           "AE",
           "GB"
         ],
-        "release_notes": "Kleido now prints more than cards. Mail postcards to people in the US, and get quotes for flyers, posters, booklets, books, stickers, menus, and other custom print jobs."
+        "release_notes": "Schedule postcards: pay now and have them mailed on a date up to a year away, such as before a birthday."
       }
     }
   }

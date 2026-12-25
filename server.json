@@ -3,7 +3,7 @@
   "name": "io.github.kleidoprint/kleido",
   "title": "Kleido Print",
   "description": "Print and mail for AI agents: cards, postcards, flyers, booklets, books, stickers, and custom jobs.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "websiteUrl": "https://www.kleidoprint.com/agents",
   "repository": {
     "url": "https://github.com/kleidoprint/kleido-plugin",
