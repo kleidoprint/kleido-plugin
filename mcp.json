@@ -8,6 +8,8 @@
         "com.openai": {
           "auth": {
             "type": "oauth",
+            "authorizationUrl": "https://clerk.kleidoprint.com/oauth/authorize",
+            "tokenUrl": "https://clerk.kleidoprint.com/oauth/token",
             "client": {
               "mode": "cimd"
             }
