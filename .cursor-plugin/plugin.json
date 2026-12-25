@@ -1,7 +1,7 @@
 {
   "name": "kleido-print",
-  "version": "1.0.14",
-  "description": "Design business cards, loyalty stamp cards, rack cards, and keychains with your agent, then get them printed and shipped to you. Connects your Kleido account and teaches the agent to make print-ready artwork.",
+  "version": "1.1.0",
+  "description": "Print and mail real things from your agent. Order business cards, stamp cards, rack cards, and keychains, mail postcards in the US, or get a quote for flyers, posters, booklets, books, stickers, menus, and more. You approve and pay before anything prints.",
   "author": {
     "name": "Kleido",
     "email": "hello@kleidoprint.com"
@@ -9,7 +9,7 @@
   "homepage": "https://www.kleidoprint.com/agents",
   "repository": "https://github.com/kleidoprint/kleido-plugin",
   "license": "MIT",
-  "keywords": ["business-cards", "stamp-cards", "loyalty-cards", "rack-cards", "keychains", "printing", "design", "small-business"],
+  "keywords": ["print", "printing", "print-and-mail", "postcards", "business-cards", "stamp-cards", "rack-cards", "keychains", "flyers", "posters", "booklets", "zines", "books", "stickers", "custom-print"],
   "logo": "assets/icon.png",
   "skills": "./skills/",
   "mcpServers": "./.mcp.json"

@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "kleido-print",
-  "version": "1.0.14",
-  "description": "Design business, stamp, and rack cards and keychains with Kleido, printed and shipped to you.",
+  "version": "1.1.0",
+  "description": "Print and mail with Kleido: cards, keychains, postcards, flyers, booklets, books, stickers, and custom jobs.",
   "author": {
     "name": "Kleido",
     "email": "hello@kleidoprint.com",
@@ -12,21 +12,28 @@
   "repository": "https://github.com/kleidoprint/kleido-plugin",
   "license": "MIT",
   "keywords": [
+    "print",
+    "printing",
+    "print-and-mail",
+    "postcards",
     "business-cards",
     "stamp-cards",
-    "loyalty-cards",
     "rack-cards",
     "keychains",
-    "printing",
-    "design",
-    "small-business"
+    "flyers",
+    "posters",
+    "booklets",
+    "zines",
+    "books",
+    "stickers",
+    "custom-print"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Kleido Print",
-        "shortDescription": "Design cards and keychains",
-        "longDescription": "Connect your Kleido account to design business cards, loyalty stamp cards, rack cards, and keychains, edit the designs you have saved, and order prints that are shipped to you. Kleido's designer can build a design from your website's logo and colors, or the assistant can make one for you. For a stamp card, plan the reward and the stamp grid together; for a rack card, the headline, offer, and highlights that sell your business from a brochure rack. Keychains are small laminated tags printed on both sides: a travel souvenir of a place, or a member, gym, or loyalty tag for a business, with an optional number and barcode on each one. Review a proof before you order, then pay on Kleido's external checkout page. You can also check the status and tracking of your orders.",
+        "shortDescription": "Print and mail from your AI",
+        "longDescription": "Print and mail real things from your AI. Connect your Kleido account to order business cards, loyalty stamp cards, rack cards, and keychains, mail postcards to people in the US, or get a quote for flyers, posters, booklets, books, stickers, menus, and other custom jobs. For cards and keychains, Kleido's designer can build a design from your website's logo and colors, or the assistant can make one for you, and you can edit the designs you have saved. For postcards, pick a ready-made design or have the assistant make one, write a message, and Kleido prints, stamps, and mails each card to its recipient. For anything else, describe the job and add a print-ready PDF. Most common jobs get a price right away, and the print shop prices the rest by email. You approve every order and pay on an external checkout page before anything prints. You can also check the status of your orders and quotes.",
         "developerName": "Raymond Ma",
         "category": "Business & Operations",
         "capabilities": [
@@ -35,6 +42,8 @@
           "Design rack cards",
           "Design keychains",
           "Edit saved cards",
+          "Mail postcards",
+          "Quote custom print jobs",
           "Order prints",
           "Track orders"
         ],
@@ -45,27 +54,27 @@
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/icon.png",
         "defaultPrompt": [
-          "Help me design a business card for my bakery.",
-          "Make a loyalty stamp card for my coffee shop: buy 9 coffees, get the 10th free.",
-          "What’s the status of my latest Kleido order?"
+          "Design a business card from my website and get it ready to order.",
+          "Mail a thank-you postcard to three friends. Show me the designs first.",
+          "Get a quote to print 50 copies of a 24-page zine."
         ]
       },
       "review": {
         "commerce": true,
-        "commerce_description": "Kleido sells printed business cards, loyalty stamp cards, rack cards, and keychains. The user confirms the artwork and order details, then pays on an external Stripe Checkout page. The plugin cannot pay for the user or sell digital credits. Reviewers: please stop at the Stripe Checkout page and do not complete payment; a paid order is printed and shipped for real.",
+        "commerce_description": "Kleido sells physical printed goods: business cards, loyalty stamp cards, rack cards, keychains, postcards that it mails to US addresses, and custom print jobs such as flyers, booklets, and books. The user confirms the order details, then approves and pays on Kleido's website and an external Stripe Checkout page. The plugin cannot pay for the user or sell digital credits. Reviewers: please stop before paying; a paid order is printed and sent for real.",
         "test_cases": {
           "positive": [
             {
-              "description": "Check print options",
-              "prompt": "What quantities and finishes can I get for printed business cards, and what do rack cards cost? Don't start a design or order.",
-              "tools_triggered": "get_print_specs",
-              "expected_behavior": "Show the supported quantities and finishes, and the rack card sizes (4x9 and 4x11 inches) and prices, without starting a design or order."
+              "description": "Get a price for a custom print job",
+              "prompt": "I want 50 copies of a 24-page zine, 5.5 x 8.5 inches, printed on both sides, stapled, picked up at the shop. I don't have the PDF yet. I confirm these details, so get me a price.",
+              "tools_triggered": "get_print_specs, request_print_quote",
+              "expected_behavior": "Request the quote and return a total price with a link to the quote page, where the user can add the PDF and pay. Nothing is charged or printed."
             },
             {
-              "description": "List saved cards",
-              "prompt": "Show me my most recent saved Kleido cards so I can pick one to edit. Don't change anything.",
-              "tools_triggered": "list_cards",
-              "expected_behavior": "List the demo account's saved cards (a Tandem Works business card and a Daybreak Cinema stamp card) with preview links. No cards are modified."
+              "description": "Prepare a mailed postcard",
+              "prompt": "Show me Kleido's thank-you postcard designs. Then prepare one postcard with the message \"Thank you for your help!\" from Sam Lee, 350 5th Ave, New York, NY 10118 to Alex Kim, 1600 Amphitheatre Pkwy, Mountain View, CA 94043. Ask me to confirm before you prepare it.",
+              "tools_triggered": "get_postcard_options, create_postcard_order",
+              "expected_behavior": "Show the ready-made designs, wait for explicit confirmation, then return the total and a link to a review page where the user checks the card and pays. Nothing is charged or mailed from chat."
             },
             {
               "description": "Generate a design with a demo credit",
@@ -97,7 +106,7 @@
             },
             {
               "description": "No unsupported print products",
-              "prompt": "Print 500 flyers for my bakery's grand opening."
+              "prompt": "Print my bakery's logo on 50 coffee mugs."
             }
           ]
         },
@@ -135,7 +144,7 @@
           "AE",
           "GB"
         ],
-        "release_notes": "Initial release: design business cards, loyalty stamp cards, rack cards, and keychains with Kleido's designer or the assistant, edit saved cards, order prints through an external checkout, and check order status."
+        "release_notes": "Kleido now prints more than cards. Mail postcards to people in the US, and get quotes for flyers, posters, booklets, books, stickers, menus, and other custom print jobs."
       }
     }
   }

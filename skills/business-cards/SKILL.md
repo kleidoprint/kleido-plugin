@@ -1,18 +1,19 @@
 ---
 name: business-cards
-description: Design, edit, and order printed business cards, loyalty stamp cards (punch cards, reward cards), rack cards (tall promo cards for brochure racks), and keychains (travel souvenirs, member and loyalty tags) with Kleido. Use when the user wants business cards, stamp cards, rack cards, or keychains made or reprinted, wants to change a card they already have on Kleido, pastes a kleidoprint.com/c/ link, or asks about a Kleido print order.
+description: Design, edit, and order printed business cards, loyalty stamp cards (punch cards, reward cards), rack cards (tall promo cards for brochure racks), and keychains (travel souvenirs, member and loyalty tags) with Kleido, and send postcards and birthday cards by mail. Use when the user wants business cards, stamp cards, rack cards, or keychains made or reprinted, wants postcards, birthday cards, or thank-you cards mailed to people, wants to change a card they already have on Kleido, pastes a kleidoprint.com/c/ link, or asks about a Kleido print order.
 ---
 
-# Kleido business cards, stamp cards, rack cards, and keychains
+# Kleido business cards, stamp cards, rack cards, keychains, and postcards
 
-Kleido designs, prints, and ships four products:
+This page covers Kleido's five products with set prices:
 
 - **Business cards**: a person's name, title, and contact details. Wallet size.
 - **Stamp cards**: loyalty cards that customers keep and staff stamp at each visit, such as "Buy 9 coffees, get the 10th free". Wallet size.
 - **Rack cards**: tall 4x9 or 4x11 in promo cards that stand in brochure racks in hotel lobbies, visitor centers, shops, and waiting rooms, with a headline, an offer, highlights, and a call to action.
 - **Keychains**: small laminated tags with a punched hole, printed on both sides. Either a travel souvenir about a place, or a member, gym, or loyalty tag for a business, with an optional different number and barcode on each one. Three sizes, from 5 pieces.
+- **Postcards**: birthday, thank-you, or any other cards that Kleido prints and mails to each person, with or without an envelope. US addresses only.
 
-The Kleido connector gives you these tools: `get_print_specs`, `design_card_with_kleido`, `get_kleido_design`, `list_cards`, `get_card_for_editing`, `edit_card`, `revert_card`, `create_print_order`, `list_orders`, and `get_order`.
+The Kleido connector gives you these tools: `get_print_specs`, `design_card_with_kleido`, `get_kleido_design`, `list_cards`, `get_card_for_editing`, `edit_card`, `revert_card`, `create_print_order`, `list_orders`, `get_order`, `get_postcard_options`, `create_postcard_order`, and `get_postcard_order`.
 
 If the tools aren't available, the user hasn't connected their Kleido account yet. Tell them to connect Kleido in this app's connector or MCP settings and sign in with their Kleido account. In Claude Code that's `/mcp`, then `plugin:kleido-print:kleido`; in Cursor it's the `plugin-kleido-print-kleido` server under MCP settings; on claude.ai, in Cowork, and in ChatGPT it's the Kleido connector in the plugin's settings. Setup help for every app is at https://www.kleidoprint.com/agents.
 
@@ -20,7 +21,9 @@ If the tools aren't available, the user hasn't connected their Kleido account ye
 
 - **New cards**: follow [Design a new card](#design-a-new-card), then [Order prints](#order-prints).
 - **Changes to a card they have** (a kleidoprint.com/c/ link, or "my card"): follow [Edit a saved card](#edit-a-saved-card).
-- **Order status**: call `list_orders` or `get_order` and answer only what they asked. These are read-only. If the user lost the payment link for an unpaid order, `get_order` returns it as `checkoutUrl` while the checkout is still open.
+- **Postcards or birthday cards to mail**: follow [references/postcards.md](references/postcards.md). The rest of this page is about the other products.
+- **Flyers, posters, stickers, booklets, books, menus, and anything else**: use the custom-print skill, or call `request_print_quote`. The rest of this page doesn't apply.
+- **Order status**: for postcards, call `get_postcard_order`. For anything else, call `list_orders` or `get_order` and answer only what they asked. These are read-only. If the user lost the payment link for an unpaid order, `get_order` returns it as `checkoutUrl` while the checkout is still open.
 
 ## Design a new card
 
