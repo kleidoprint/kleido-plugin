@@ -1,6 +1,6 @@
 # Kleido Print
 
-The printing press for AI agents. Order business cards, loyalty stamp cards, rack cards, and keychains from Claude, ChatGPT, Codex, Cursor, and other AI agents, mail postcards to people in the US, or get a quote for flyers, posters, booklets, books, stickers, and other print jobs. You approve each order and pay on a Stripe checkout page.
+The printing press for AI agents. Order business cards, loyalty stamp cards, rack cards, and keychains from Claude, ChatGPT, Codex, Cursor, and other AI agents, or mail postcards to people in the US. Get instant prices on most flyers, posters, stickers, brochures, booklets, and books, and quotes on custom jobs. You approve each order and pay on a Stripe checkout page.
 
 This repository is the Kleido plugin. It contains the connection to Kleido's hosted MCP server and two skills that teach the agent how to use it. The server itself runs at `https://www.kleidoprint.com/mcp` and isn't part of this repository.
 
@@ -42,7 +42,7 @@ If you already added the Kleido server by hand, remove that copy so the agent do
 - "Make a 4x9 rack card for my kayak tours that hotels can put in their brochure racks."
 - "Make numbered key tags with barcodes for my gym's members."
 - "Mail a thank-you postcard to three friends. Show me the designs first."
-- "Get a quote to print 50 copies of this 24-page zine."
+- "Get a price to print 50 copies of this 24-page zine."
 - "Change the title on my card to Head Baker." (paste your kleidoprint.com/c/ link)
 - "What's the status of my latest Kleido order?"
 

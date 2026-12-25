@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "kleido-print",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Print and mail with Kleido: cards, keychains, postcards, flyers, booklets, books, stickers, and custom jobs.",
   "author": {
     "name": "Kleido",
@@ -33,7 +33,7 @@
       "interface": {
         "displayName": "Kleido Print",
         "shortDescription": "Print and mail from your AI",
-        "longDescription": "Print and mail real things from your AI. Connect your Kleido account to order business cards, loyalty stamp cards, rack cards, and keychains, mail postcards to people in the US, or get a quote for flyers, posters, booklets, books, stickers, menus, and other custom jobs. For cards and keychains, Kleido's designer can build a design from your website's logo and colors, or the assistant can make one for you, and you can edit the designs you have saved. For postcards, pick a ready-made design or have the assistant make one, write a message, and Kleido prints, stamps, and mails each card to its recipient. For anything else, describe the job and add a print-ready PDF. Most common jobs get a price right away, and the print shop prices the rest by email. You approve every order and pay on an external checkout page before anything prints. You can also check the status of your orders and quotes.",
+        "longDescription": "Print and mail real things from your AI. Connect your Kleido account to order business cards, loyalty stamp cards, rack cards, and keychains, mail postcards to people in the US, or print flyers, posters, stickers, brochures, booklets, books, and other custom jobs. For cards and keychains, Kleido's designer can build a design from your website's logo and colors, or the assistant can make one for you, and you can edit the designs you have saved. For postcards, pick a ready-made design or have the assistant make one, write a message, and Kleido prints, stamps, and mails each card to its recipient. For anything else, describe the job and add a print-ready PDF. Most common jobs get an instant price, and the print shop prices the rest by email. You approve every order and pay on an external checkout page before anything prints. You can also check the status of your orders and quotes.",
         "developerName": "Raymond Ma",
         "category": "Business & Operations",
         "capabilities": [
@@ -56,7 +56,7 @@
         "defaultPrompt": [
           "Design a business card from my website and get it ready to order.",
           "Mail a thank-you postcard to three friends. Show me the designs first.",
-          "Get a quote to print 50 copies of a 24-page zine."
+          "Get a price to print 50 copies of a 24-page zine."
         ]
       },
       "review": {

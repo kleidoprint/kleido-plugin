@@ -1,7 +1,7 @@
 {
   "name": "kleido-print",
-  "version": "1.1.1",
-  "description": "Print and mail real things from your agent. Order business cards, stamp cards, rack cards, and keychains, mail postcards in the US, or get a quote for flyers, posters, booklets, books, stickers, menus, and more. You approve and pay before anything prints.",
+  "version": "1.1.2",
+  "description": "Print and mail real things from your agent. Order business cards, stamp cards, rack cards, and keychains, or mail postcards in the US. Get instant prices on most flyers, posters, stickers, brochures, booklets, and books, and quotes on custom jobs. You approve and pay before anything prints.",
   "author": {
     "name": "Kleido",
     "email": "hello@kleidoprint.com"
