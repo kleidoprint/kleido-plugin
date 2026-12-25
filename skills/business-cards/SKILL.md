@@ -11,7 +11,7 @@ This page covers Kleido's five products with set prices:
 - **Stamp cards**: loyalty cards that customers keep and staff stamp at each visit, such as "Buy 9 coffees, get the 10th free". Wallet size.
 - **Rack cards**: tall 4x9 or 4x11 in promo cards that stand in brochure racks in hotel lobbies, visitor centers, shops, and waiting rooms, with a headline, an offer, highlights, and a call to action.
 - **Keychains**: small laminated tags with a punched hole, printed on both sides. Either a travel souvenir about a place, or a member, gym, or loyalty tag for a business, with an optional different number and barcode on each one. Three sizes, from 5 pieces.
-- **Postcards**: birthday, thank-you, or any other cards that Kleido prints and mails to each person, with or without an envelope. US addresses only.
+- **Postcards**: birthday, thank-you, or any other cards that Kleido prints and mails to each person, right away or on a later date up to a year out, with or without an envelope. US addresses only.
 
 The Kleido connector gives you these tools: `get_print_specs`, `design_card_with_kleido`, `get_kleido_design`, `list_cards`, `get_card_for_editing`, `edit_card`, `revert_card`, `create_print_order`, `list_orders`, `get_order`, `get_postcard_options`, `create_postcard_order`, and `get_postcard_order`.
 
